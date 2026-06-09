@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>{{ title }}</h1>
+
+      <form method="post" action="{{ url_for('main.adicionar') }}">
+        <input name="texto_tarefa" placeholder="Nova tarefa" required />
+        <button type="submit">Adicionar</button>
+      </form>
+      
+      <ul>
+        {% for t in tarefas %}
+          <li>
+            {% if t['feito'] %}
+              <s>{{ t['texto'] }}</s>
+            {% else %}
+              {{ t['texto'] }}
+              <a href="{{ url_for('main.completar', id=t['id']) }}">Completar</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </main>
+  </body>
+</html>
+
